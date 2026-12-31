@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ravindra Shah Maths Hub | GHSS Badhan Gaon</title>
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0f5450"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Merriweather:wght@400;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#f6f2ea;--card:#ffffff;--ink:#12202c;--muted:#5f6d79;--line:#e8e1d6;
+--brand:#e8892c;--brand2:#c96d17;--teal:#16706a;--teal2:#0f5450;
+--green:#1f9d55;--red:#c0392b;--shadow:0 10px 30px rgba(16,25,35,.09);
+--shadow2:0 18px 50px rgba(16,25,35,.16);--radius:18px
+}
+[data-theme="dark"]{
+--bg:#0c1117;--card:#121a22;--ink:#f3f6f9;--muted:#91a0ad;--line:#26313a;
+--shadow:0 10px 30px rgba(0,0,0,.25);--shadow2:0 18px 50px rgba(0,0,0,.38)
+}
+html{scroll-behavior:smooth}
+body{
+font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);
+transition:background .25s,color .25s;overflow-x:hidden;padding-bottom:78px
+}
+a{text-decoration:none;color:inherit}
+.page{display:none;animation:fade .28s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+nav{
+position:sticky;top:0;z-index:999;background:rgba(15,20,26,.96);backdrop-filter:blur(12px);
+border-bottom:3px solid var(--brand);box-shadow:0 2px 18px rgba(0,0,0,.26)
+}
+.nav-inner{
+max-width:1320px;margin:auto;padding:0 18px;height:68px;display:flex;
+align-items:center;justify-content:space-between;gap:12px;position:relative
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand2));
+display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Merriweather',serif;
+font-weight:900;font-size:18px;box-shadow:0 14px 30px rgba(232,137,44,.36)
+}
+.brand h1{
+font-family:'Merriweather',serif;color:#fff;font-size:16px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.brand span{display:block;font-size:11px;color:#aeb8c1;font-weight:600}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-links{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.nav-links a{
+color:#d3d9df;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:800;transition:.2s;white-space:nowrap
+}
+.nav-links a:hover,.nav-links a.active{background:var(--brand);color:#fff;transform:translateY(-1px)}
+.icon-btn{
+border:none;background:rgba(255,255,255,.08);color:#fff;width:40px;height:40px;border-radius:12px;cursor:pointer;font-size:16px;transition:.2s
+}
+.icon-btn:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.hamburger span{width:24px;height:2px;background:#fff;border-radius:2px}
+
+.stats-bar{
+background:linear-gradient(90deg,var(--bg),color-mix(in srgb,var(--bg) 82%, var(--brand) 18%));
+border-bottom:1px solid var(--line)
+}
+.stats-inner{
+max-width:1320px;margin:auto;padding:14px 18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center
+}
+.stat{
+display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);
+padding:8px 12px;border-radius:14px;box-shadow:var(--shadow)
+}
+.stat-num{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:900;color:var(--teal)}
+
+.hero{
+position:relative;overflow:hidden;background:linear-gradient(135deg,#0f1a24 0%,#152736 48%,#0f5450 100%);
+padding:72px 18px
+}
+.hero::before{
+content:'RK';position:absolute;right:-20px;top:-20px;font-family:'Merriweather',serif;
+font-size:150px;color:rgba(232,137,44,.08);font-weight:900;pointer-events:none
+}
+.hero-inner{
+max-width:1320px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;gap:34px;align-items:center
+}
+.badge{
+display:inline-block;background:rgba(232,137,44,.15);border:1px solid var(--brand);color:var(--brand);
+padding:5px 12px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px
+}
+.hero h2{
+font-family:'Merriweather',serif;color:#fff;font-size:clamp(30px,4.4vw,60px);line-height:1.05;margin-bottom:14px
+}
+.hero h2 span{color:var(--brand)}
+.hero p{color:#9eb2c2;font-size:15px;line-height:1.8;max-width:840px;margin-bottom:24px}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-chip{
+display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);
+border-radius:14px;padding:10px 14px;color:#dbe3ea
+}
+.hero-chip strong{display:block;color:#fff;font-size:13px}
+.hero-chip span{display:block;font-size:11px;color:#b5c2cc}
+.avatar{
+width:150px;height:150px;border-radius:32px;background:linear-gradient(135deg,var(--brand),var(--brand2));
+display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Merriweather',serif;
+font-size:44px;font-weight:900;box-shadow:0 18px 40px rgba(232,137,44,.4);justify-self:end
+}
+
+.quick{background:var(--teal);padding:14px 18px}
+.quick-inner{max-width:1320px;margin:auto;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.quick-btn{
+background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;
+padding:10px 16px;border-radius:12px;font-size:13px;font-weight:900;cursor:pointer;transition:.2s
+}
+.quick-btn:hover{background:#fff;color:var(--teal);transform:translateY(-2px)}
+
+.section{max-width:1320px;margin:auto;padding:34px 18px}
+.section-title{font-family:'Merriweather',serif;font-size:28px;font-weight:900;display:inline-block}
+.section-title::after{content:'';display:block;width:56px;height:3px;background:var(--brand);margin-top:6px;border-radius:2px}
+.section-subtitle{color:var(--muted);font-size:14px;margin:10px 0 22px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+
+.card,.panel,.note-card,.quiz-card,.paper-card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.card:hover,.note-card:hover,.paper-card:hover{transform:translateY(-3px);box-shadow:var(--shadow2)}
+.chapter-card{
+background:var(--card);border-radius:18px;border:1px solid var(--line);padding:16px 16px 15px;
+cursor:pointer;display:flex;align-items:flex-start;gap:14px;transition:.2s;position:relative
+}
+.chapter-card:hover{background:color-mix(in srgb,var(--card) 84%, var(--teal) 16%);border-color:var(--teal);transform:translateY(-2px)}
+.ch-num{
+width:40px;height:40px;background:linear-gradient(135deg,var(--teal),var(--teal2));border-radius:14px;
+display:flex;align-items:center;justify-content:center;color:#fff;font-family:'JetBrains Mono',monospace;font-weight:900
+}
+.ch-info{flex:1}
+.ch-name{font-weight:900;font-size:15px;line-height:1.35;margin-bottom:4px}
+.ch-topics{font-size:12px;color:var(--muted);line-height:1.5}
+.ch-arrow{color:var(--teal);font-size:19px;opacity:.55;padding-top:2px}
+.chapter-card:hover .ch-arrow{opacity:1}
+
+.btn{padding:10px 18px;border:none;border-radius:12px;font-weight:900;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:8px;font-family:'Inter',sans-serif}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-saffron{background:var(--brand);color:#fff}
+.btn-danger{background:var(--red);color:#fff}
+.btn-ghost{background:color-mix(in srgb,var(--card) 94%, var(--ink) 6%);color:var(--ink);border:1px solid var(--line)}
+.btn-sm{padding:6px 12px;font-size:12px}
+
+.form-control{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:var(--card);color:var(--ink);transition:.2s}
+.form-control:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(22,112,106,.12)}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:12px;font-weight:900;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+textarea.form-control{min-height:110px;resize:vertical}
+
+.table-wrap{overflow:auto;background:var(--card);border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table th{background:var(--ink);color:#fff;text-align:left;padding:12px 14px;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+.table td{padding:12px 14px;border-bottom:1px solid var(--line)}
+.table tr:hover td{background:color-mix(in srgb,var(--card) 92%, var(--teal) 8%)}
+
+.badge-mini{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:900}
+.b9{background:color-mix(in srgb,var(--card) 82%, var(--teal) 18%);color:var(--teal)}
+.b10{background:color-mix(in srgb,var(--card) 82%, var(--brand) 18%);color:var(--brand)}
+.bnew{background:color-mix(in srgb,var(--card) 84%, var(--brand2) 16%);color:var(--brand2)}
+
+.announcement{background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:14px;padding:14px 16px;margin-bottom:14px;color:#fff;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow)}
+.announcement strong{display:block;font-size:14px;margin-bottom:2px}
+
+.search-wrap{position:relative;max-width:560px;margin:0 auto 28px}
+.search{width:100%;padding:13px 16px 13px 44px;border:2px solid var(--line);border-radius:14px;font-size:14px;background:var(--card);color:var(--ink)}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#96a2ad}
+.results{position:absolute;top:100%;left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow2);display:none;max-height:320px;overflow:auto;z-index:50}
+.result-item{padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px;display:flex;justify-content:space-between;gap:10px}
+.result-item:hover{background:color-mix(in srgb,var(--card) 90%, var(--teal) 10%)}
+
+.chapter-page{max-width:1040px;margin:auto;padding:28px 18px}
+.page-head{background:linear-gradient(135deg,#111a23,#143444 55%,#0f5450);color:#fff;padding:28px;border-radius:22px;box-shadow:var(--shadow2);margin-bottom:24px}
+.page-head .tag{display:inline-block;background:var(--brand);padding:4px 12px;border-radius:999px;font-size:11px;font-weight:900;text-transform:uppercase;margin-bottom:10px}
+.page-head h3{font-family:'Merriweather',serif;font-size:30px;margin-bottom:6px}
+.page-head p{color:#a0b4c2;font-size:14px;line-height:1.65}
+
+.tabs{display:flex;gap:6px;background:color-mix(in srgb,var(--bg) 92%, var(--brand) 8%);padding:5px;border-radius:14px;overflow:auto;margin-bottom:18px}
+.tab-btn{border:none;background:transparent;padding:10px 16px;border-radius:12px;font-weight:900;cursor:pointer;white-space:nowrap;color:var(--muted)}
+.tab-btn.active{background:var(--card);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+
+.panel{padding:20px;border:1px solid var(--line);border-radius:18px}
+.panel h4{font-family:'Merriweather',serif;font-size:20px;color:var(--teal);margin-bottom:12px}
+.panel h5{font-size:15px;margin:14px 0 8px}
+.panel p,.panel li{line-height:1.8;color:var(--ink)}
+.panel ul{padding-left:20px}
+.formula{background:var(--ink);color:var(--brand);padding:14px 18px;border-radius:14px;font-family:'JetBrains Mono',monospace;text-align:center;margin:14px 0;overflow:auto}
+.ex{background:color-mix(in srgb,var(--bg) 88%, var(--teal) 12%);border-left:4px solid var(--teal);padding:14px 16px;border-radius:0 12px 12px 0;margin:14px 0}
+.ex strong{display:block;color:var(--teal);font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.pq{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);padding:12px 14px;border-radius:14px;margin-bottom:10px}
+.pq-no{width:30px;height:30px;border-radius:10px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;flex-shrink:0}
+
+.toast{position:fixed;right:18px;bottom:18px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;box-shadow:var(--shadow2);z-index:9999;border-left:4px solid var(--brand);animation:up .25s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.empty{text-align:center;padding:36px 18px;color:var(--muted)}
+.empty .ico{font-size:38px;margin-bottom:10px}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.score-box{background:var(--card);border-radius:16px;padding:18px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.score-val{font-size:34px;font-weight:900;font-family:'JetBrains Mono',monospace;color:var(--teal)}
+.progress-bar{width:100%;height:12px;background:color-mix(in srgb,var(--bg) 92%, #000 8%);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--brand));width:0%;transition:width .35s ease}
+
+.leader-item{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.rank{width:32px;height:32px;background:var(--ink);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900}
+.rank.r1{background:#d4a017}.rank.r2{background:#95a5a6}.rank.r3{background:#cd7f32}
+
+.mcq-choice{display:block;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;margin-bottom:8px;font-weight:700;transition:.2s;color:var(--ink)}
+.mcq-choice:hover{border-color:var(--teal);background:color-mix(in srgb,var(--card) 90%, var(--teal) 10%)}
+.mcq-choice.correct{background:#eaf7ea;border-color:var(--green)}
+.mcq-choice.wrong{background:#fdecec;border-color:var(--red)}
+
+.paper{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px}
+.paper h4{font-family:'Merriweather',serif;font-size:22px;margin-bottom:6px}
+.paper .meta{color:var(--muted);font-size:13px;margin-bottom:16px}
+.paper .qbox{padding:14px 16px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+.download-note{background:color-mix(in srgb,var(--bg) 90%, var(--teal) 10%);border:1px dashed color-mix(in srgb,var(--teal) 45%, transparent);border-radius:14px;padding:14px 16px;color:var(--ink);font-size:13px;margin-top:12px}
+
+.timer-box{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:2000;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex}
+.modal{background:var(--card);width:min(620px,100%);border-radius:20px;box-shadow:var(--shadow2);border:1px solid var(--line);padding:22px}
+.modal h3{font-family:'Merriweather',serif;font-size:26px;margin-bottom:10px}
+.modal p{color:var(--muted);line-height:1.7}
+
+footer{background:var(--ink);padding:40px 18px 24px;margin-top:60px}
+.footer-inner{max-width:1320px;margin:auto}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px;margin-bottom:24px}
+.footer-col h4{color:var(--brand);font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.footer-col a{display:block;color:#8c8c8c;font-size:13px;margin-bottom:6px}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid #222;padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-bottom p{color:#555;font-size:12px}
+.footer-badge{background:rgba(232,137,44,.15);border:1px solid rgba(232,137,44,.3);color:var(--brand);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:900}
+
+.back-btn{border:none;background:none;color:var(--teal);font-weight:900;margin-bottom:18px;cursor:pointer;font-family:'Inter',sans-serif}
+.small{font-size:12px;color:var(--muted)}
+
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(15,20,26,.98);backdrop-filter:blur(12px);border-top:1px solid rgba(232,137,44,.35);display:none;z-index:1200;box-shadow:0 -10px 30px rgba(0,0,0,.26)}
+.bottom-nav-inner{display:grid;grid-template-columns:repeat(5,1fr);max-width:980px;margin:auto;padding:8px 10px;gap:6px}
+.bottom-nav button{border:none;background:transparent;color:#d3d9df;font-size:11px;padding:8px 4px;border-radius:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bottom-nav button.active,.bottom-nav button:hover{background:rgba(232,137,44,.18);color:#fff}
+
+.streak-card{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#111a23,#172433);color:#fff;border-radius:18px;padding:18px 20px;box-shadow:var(--shadow2)}
+.streak-num{font-family:'JetBrains Mono',monospace;font-size:42px;font-weight:900;color:var(--brand)}
+.completion-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(31,157,85,.12);color:var(--green);border:1px solid rgba(31,157,85,.22);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:900;margin-left:8px}
+.chapter-progress{margin-top:10px;height:8px;background:color-mix(in srgb,var(--bg) 92%, #000 8%);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.chapter-progress div{height:100%;background:linear-gradient(90deg,var(--teal),var(--brand));width:100%}
+.mini-note{font-size:12px;color:var(--muted);line-height:1.6}
+.badges-wrap{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.badge-chip{padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:800}
+.href-link{color:var(--teal);font-weight:900}
+.linkbox{border:1px dashed var(--line);padding:10px 12px;border-radius:12px;margin-top:8px}
+.upload-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.upload-pill{display:flex;justify-content:space-between;gap:10px;align-items:center;background:color-mix(in srgb,var(--bg) 92%, var(--brand) 8%);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
+.help-box{font-size:12px;color:var(--muted);line-height:1.7;background:color-mix(in srgb,var(--bg) 92%, var(--teal) 8%);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.home-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.tile .ico{font-size:28px;margin-bottom:10px}
+.tile h4{font-size:15px;font-weight:900;margin-bottom:6px}
+.tile p{font-size:12px;color:var(--muted);line-height:1.6}
+.tile-accent{background:linear-gradient(135deg,color-mix(in srgb,var(--card) 86%, var(--brand) 14%),var(--card))}
+.focus-strip{margin-top:20px;background:linear-gradient(90deg,var(--teal),var(--teal2));color:#fff;border-radius:18px;padding:16px 18px;box-shadow:var(--shadow2)}
+.focus-strip strong{display:block;font-size:15px;margin-bottom:4px}
+.focus-strip span{font-size:13px;color:#d6e4ea}
+
+#adminLockScreen{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
+#adminLockScreen.show{display:flex}
+.admin-lock-box{background:var(--card);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.4);border:2px solid var(--brand);padding:32px 28px;width:min(420px,100%);text-align:center}
+.admin-lock-box .lock-icon{font-size:52px;margin-bottom:12px}
+.admin-lock-box h2{font-family:'Merriweather',serif;font-size:22px;margin-bottom:6px;color:var(--ink)}
+.admin-lock-box p{color:var(--muted);font-size:13px;margin-bottom:20px}
+.admin-lock-box input{width:100%;padding:13px 16px;border:2px solid var(--line);border-radius:14px;font-size:16px;font-family:'JetBrains Mono',monospace;letter-spacing:3px;background:var(--card);color:var(--ink);text-align:center;margin-bottom:14px;transition:.2s}
+.admin-lock-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(232,137,44,.15)}
+.admin-lock-box input.error-shake{animation:shake .35s ease;border-color:var(--red)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.admin-btn-row{display:flex;gap:10px;justify-content:center}
+.admin-hint{font-size:11px;color:var(--muted);margin-top:14px;opacity:.7}
+.premium-admin-btn{background:linear-gradient(135deg,#ff9800,#ff6f00);color:#fff !important;padding:10px 16px !important;border-radius:14px;font-weight:900;box-shadow:0 8px 20px rgba(255,152,0,.35);transition:.25s;border:1px solid rgba(255,255,255,.15);display:inline-flex !important;align-items:center;justify-content:center}
+.premium-admin-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(255,152,0,.45)}
+
+:root{
+ --bg:#f3f6fb;--card:#ffffff;--ink:#172536;--muted:#64748b;--line:#e3eaf2;
+ --brand:#f59e0b;--brand2:#d97706;--teal:#176b87;--teal2:#124e68;
+ --shadow:0 8px 28px rgba(25,45,70,.07);--shadow2:0 18px 48px rgba(25,45,70,.14);--radius:20px
+}
+body{font-family:'Inter','Noto Sans Devanagari',sans-serif;line-height:1.55}
+nav{background:rgba(13,28,43,.97);border-bottom:3px solid #f59e0b}
+.nav-inner{height:74px}
+.logo{border-radius:15px;background:linear-gradient(145deg,#fbbf24,#ea580c);font-size:19px}
+.brand h1{font-size:15px;letter-spacing:.1px}
+.nav-links a{font-size:12px;padding:9px 10px}
+.hero{padding:76px 22px 70px;background:radial-gradient(circle at 82% 18%,rgba(245,158,11,.18),transparent 23%),radial-gradient(circle at 72% 90%,rgba(45,212,191,.13),transparent 25%),linear-gradient(125deg,#0b1b2a 0%,#12364a 55%,#105c60 100%)}
+.hero::before{font-size:220px;right:5%;top:2%;color:rgba(255,255,255,.035)}
+.hero-inner{grid-template-columns:1.35fr .65fr;gap:50px}
+.hero h2{font-size:clamp(34px,4.8vw,64px);line-height:1.13;letter-spacing:-1.5px}
+.hero p{font-size:16px;color:#c4d4df;max-width:690px}
+.badge{background:rgba(245,158,11,.13);border-color:rgba(251,191,36,.55);color:#fbbf24}
+.avatar{width:190px;height:190px;border-radius:42px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(145deg,#fbbf24,#ea580c);box-shadow:0 25px 65px rgba(0,0,0,.25);font-size:54px;transform:rotate(4deg)}
+.hero-chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12)}
+.quick{background:#123b4c;padding:13px 18px}
+.quick-btn{border-radius:999px;padding:10px 17px;background:rgba(255,255,255,.08)}
+.quick-btn:hover{background:#fff;color:#123b4c}
+.stats-bar{background:#fff;border-bottom:1px solid #e5edf4}
+.stat{flex:1;justify-content:center;min-width:130px;border:0;box-shadow:none;background:transparent;padding:7px 12px}
+.stat-num{color:#176b87;font-size:18px}
+.section{padding-top:42px;padding-bottom:42px}
+.section-title{font-size:clamp(23px,3vw,30px);letter-spacing:-.5px}
+.section-subtitle{font-size:13px}
+.focus-strip{border-radius:18px;background:linear-gradient(110deg,#176b87,#124e68);padding:19px 22px}
+.streak-card{border:1px solid rgba(255,255,255,.08);background:linear-gradient(125deg,#12283a,#174e5a)}
+.home-tiles{gap:16px}
+.tile{padding:20px;border-radius:20px;transition:.22s;min-height:150px}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--shadow2);border-color:#b9d4df}
+.tile .ico{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#edf6fa;font-size:25px}
+.tile h4{font-size:16px}
+.card,.panel,.note-card,.quiz-card,.paper-card,.paper{border-radius:20px}
+.chapter-card{padding:17px;border-radius:17px;min-height:95px}
+.ch-num{border-radius:13px;background:linear-gradient(145deg,#197b96,#124e68)}
+.ch-name{font-size:15px}
+.btn{border-radius:12px;min-height:42px}
+.btn-primary{background:#176b87}
+.btn-primary:hover{background:#124e68}
+.btn-saffron{background:#e98a16}
+.form-control,.search{border-radius:13px}
+.search{padding-top:15px;padding-bottom:15px;box-shadow:0 5px 20px rgba(25,45,70,.04)}
+.page-head{border-radius:22px;background:linear-gradient(125deg,#10283a,#176b70);padding:32px}
+.tabs{scrollbar-width:thin}
+.tab-btn.active{color:#176b87}
+.panel h4{color:#176b87}
+.formula{border-radius:14px;background:#14283a;color:#fbbf24}
+footer{background:#102131}
+.footer-bottom p{color:#9aa9b7}
+.homework-preview-grid{display:grid;gap:14px;margin:18px 0 22px}
+.homework-preview-card{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.homework-preview-icon{width:48px;height:48px;display:grid;place-items:center;background:#edf6fa;border-radius:15px;font-size:25px}
+.homework-preview-card h3{font-size:15px;margin:2px 0 3px}
+.homework-preview-card p{font-size:12px;color:var(--muted)}
+.eyebrow{font-size:10px;letter-spacing:1px;font-weight:900;color:var(--teal)}
+.announcement{border-radius:16px}
+.table-wrap{border-radius:18px}
+.table th{background:#17364a}
+.mcq-choice{padding:13px 14px}
+.mcq-choice.correct{background:#eaf8f0;color:#166534}
+.mcq-choice.wrong{background:#fff0ef;color:#991b1b}
+.toast{border-radius:12px}
+
+@media(max-width:820px){
+ .nav-links{display:none;position:absolute;left:0;right:0;top:66px;background:rgba(15,20,26,.98);flex-direction:column;padding:14px;border-bottom:3px solid var(--brand);max-height:calc(100vh - 66px);overflow:auto}
+ .nav-links.open{display:flex}
+ .hamburger{display:flex}
+ .hero-inner{grid-template-columns:1fr}
+ .avatar{display:none}
+ .bottom-nav{display:block}
+ .nav-inner{height:66px}
+ .hero{padding:55px 17px}
+ .hero h2{font-size:clamp(32px,8vw,46px)}
+ .stats-inner{padding:8px 12px;gap:0}
+ .stat{width:50%;min-width:0;justify-content:space-between;border-bottom:1px solid var(--line)}
+ .homework-preview-card{grid-template-columns:auto 1fr}
+ .homework-preview-card .btn{grid-column:1/-1;width:100%;justify-content:center}
+}
+@media(max-width:480px){
+ .brand h1{font-size:13px}
+ .brand span{font-size:10px}
+ .section{padding:27px 14px}
+ .hero p{font-size:14px}
+ .hero-meta{gap:8px}
+ .hero-chip{padding:9px 10px}
+ .quick-inner{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px}
+ .quick-btn{flex:0 0 auto}
+ .home-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tile{padding:14px;min-height:142px}
+ .tile p{font-size:11px}
+ .section-title{font-size:23px}
+ .panel{padding:15px}
+}
+@media print{
+ body{background:#fff !important;color:#000 !important}
+ nav,.stats-bar,.quick,.footer-col,.hamburger,.icon-btn,#searchResults,.btn,.back-btn,.bottom-nav{display:none !important}
+ .page{display:block !important;animation:none !important}
+ .chapter-card,.card,.panel,.paper,.score-box,.table-wrap{box-shadow:none !important}
+ .paper,.panel,.card,.score-box{break-inside:avoid}
+ .page-head{background:#fff !important;color:#000 !important;border:1px solid #000}
+ .paper{border:1px solid #000}
+ .download-note{border:1px solid #000;color:#000}
+ a{text-decoration:none;color:#000}
+}
+</style>
+</head>
+<body data-theme="light">
+
+<div id="adminLockScreen">
+  <div class="admin-lock-box">
+    <div class="lock-icon">🔐</div>
+    <h2>एडमिन लॉगिन</h2>
+    <p>यह panel सिर्फ रविन्द्र सर के लिए है।<br>पासवर्ड डालें।</p>
+    <input type="password" id="adminPassInput" placeholder="पासवर्ड डालें..." onkeydown="if(event.key==='Enter')checkAdminPass()" autocomplete="off" spellcheck="false">
+    <div class="admin-btn-row">
+      <button class="btn btn-saffron" onclick="checkAdminPass()">🔓 प्रवेश करें</button>
+      <button class="btn btn-ghost" onclick="closeAdminLock()">वापस जाएं</button>
+    </div>
+    <div class="admin-hint">⚠️ केवल शिक्षक के लिए</div>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#" onclick="showPage('home')">
+      <div class="logo">RK</div>
+      <div>
+        <h1>NCERT Maths Hub</h1>
+        <span>रविन्द्र शाह</span>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <button class="btn btn-primary" onclick="showPage('student')" style="margin-right:6px">विद्यार्थी लॉगिन</button>
+      <button class="icon-btn" onclick="toggleTheme()" title="थीम बदलें" aria-label="थीम बदलें" id="themeBtn">🌙</button>
+      <button class="icon-btn" onclick="exportData()" title="Export Data">⬇️</button>
+      <label class="icon-btn" title="Import Data" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">⬆️<input type="file" id="importFile" accept="application/json" hidden onchange="importData(event)"></label>
+      <div class="hamburger" onclick="toggleNav()" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#" onclick="showPage('home')" id="nav-home" class="active">मुख्य पेज</a>
+      <a href="#" onclick="showPage('class9')" id="nav-class9">कक्षा 9</a>
+      <a href="#" onclick="showPage('class10')" id="nav-class10">कक्षा 10</a>
+      <a href="#" onclick="showPage('quiz')" id="nav-quiz">क्विज़</a>
+      <a href="#" onclick="showPage('progress')" id="nav-progress">प्रगति</a>
+      <a href="#" onclick="showPage('leaderboard')" id="nav-leaderboard">रैंक</a>
+      <a href="#" onclick="showPage('samplepaper')" id="nav-samplepaper">पेपर</a>
+      <a href="#" onclick="showPage('homework')" id="nav-homework">होमवर्क</a>
+      <a href="#" onclick="openAdminLock()" id="nav-admin" class="premium-admin-btn">🔐 Admin</a>
+    </div>
+  </div>
+</nav>
+
+<div class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button onclick="showPage('home')" id="bnav-home">🏠<span>Home</span></button>
+    <button onclick="showPage('class9')" id="bnav-class9">📘<span>Class 9</span></button>
+    <button onclick="showPage('class10')" id="bnav-class10">📙<span>Class 10</span></button>
+    <button onclick="showPage('quiz')" id="bnav-quiz">⏱️<span>Quiz</span></button>
+    <button onclick="showPage('progress')" id="bnav-progress">📈<span>Track</span></button>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><span class="stat-num" id="statScore">0</span><span>स्कोर</span></div>
+    <div class="stat"><span class="stat-num" id="statProgress">0%</span><span>प्रगति</span></div>
+    <div class="stat"><span class="stat-num" id="statHW">0</span><span>होमवर्क</span></div>
+    <div class="stat"><span class="stat-num" id="statStreak">0</span><span>Streak</span></div>
+  </div>
+</div>
+
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badge">Math Learning Platform</div>
+        <h2>रविन्द्र सर के साथ <span>स्मार्ट मैथ्स</span></h2>
+        <p>यह साइट बच्चों के लिए आसान, साफ़ और सुंदर बनाई गई है, ताकि वे chapters जल्दी खोल सकें, questions solve कर सकें, homework देख सकें और progress समझ सकें.</p>
+        <div class="hero-meta">
+          <div class="hero-chip"><div>👨‍🏫</div><div><strong>रविन्द्र शाह</strong><span>Creator</span></div></div>
+          <div class="hero-chip"><div>📘</div><div><strong>कक्षा 9–10</strong><span>NCERT based</span></div></div>
+          <div class="hero-chip"><div>✨</div><div><strong>Easy UI</strong><span>Kids Friendly</span></div></div>
+        </div>
+      </div>
+      <div class="avatar">RK</div>
+    </div>
+  </section>
+
+  <section class="quick">
+    <div class="quick-inner">
+      <a class="quick-btn" href="#" onclick="showPage('quiz')">क्विज़</a>
+      <a class="quick-btn" href="#" onclick="showPage('progress')">प्रगति</a>
+      <a class="quick-btn" href="#" onclick="showPage('samplepaper')">पेपर</a>
+      <a class="quick-btn" href="#" onclick="showPage('homework')">होमवर्क</a>
+      <a class="quick-btn" href="#" onclick="showPage('notes')">नोट्स</a>
+      <a class="quick-btn" href="#" onclick="showPage('formulas')">सूत्र</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search" id="searchInput" aria-label="अध्याय खोजें" placeholder="अध्याय खोजें..." oninput="doSearch(this.value)" autocomplete="off">
+      <div class="results" id="searchResults"></div>
+    </div>
+
+    <div class="focus-strip">
+      <strong>अभी शुरू करें</strong>
+      <span>बच्चों के लिए आसान भाषा, बड़े बटन, साफ़ cards, और mobile friendly layout.</span>
+    </div>
+
+    <div class="streak-card" style="margin-top:18px">
+      <div>
+        <div style="font-size:14px;font-weight:900;opacity:.9">Daily Learning Streak</div>
+        <div class="mini-note" style="color:#cfd7df">हर activity पर streak बढ़ेगा.</div>
+      </div>
+      <div class="streak-num" id="streakNum">0</div>
+    </div>
+
+    <div class="badges-wrap">
+      <div class="badge-chip">✅ Chapter badges</div>
+      <div class="badge-chip">🧠 Auto explanations</div>
+      <div class="badge-chip">📱 Strong mobile UX</div>
+      <div class="badge-chip">🔎 Live search</div>
+    </div>
+
+    <div class="home-tiles" style="margin-top:22px">
+      <div class="tile tile-accent"><div class="ico">📘</div><h4>कक्षा 9</h4><p>सभी chapters एक साफ़, आसान list में.</p></div>
+      <div class="tile"><div class="ico">📙</div><h4>कक्षा 10</h4><p>हर chapter के साथ notes, examples और mock test.</p></div>
+      <div class="tile"><div class="ico">📝</div><h4>होमवर्क</h4><p>Admin से homework, Google Drive link, और uploads.</p></div>
+      <div class="tile"><div class="ico">📄</div><h4>PDF Ready</h4><p>Sample paper print / PDF में save करने योग्य.</p></div>
+    </div>
+
+    <div class="grid-2" style="margin-top:24px">
+      <div>
+        <div class="section-title">छुट्टियों का होमवर्क</div>
+        <div class="homework-preview-grid">
+          <article class="homework-preview-card">
+            <div class="homework-preview-icon">📘</div>
+            <div><span class="eyebrow">CLASS 10</span><h3>कक्षा 10 — छुट्टियों का होमवर्क</h3><p>निर्धारित अभ्यास और प्रश्नों को PDF में देखें।</p></div>
+            <a class="btn btn-saffron" href="https://drive.google.com/file/d/1Nk90dJEVY7WShsEBtw6fIOlYCmlXM0OJ/view" target="_blank" rel="noopener">PDF खोलें ↗</a>
+          </article>
+          <article class="homework-preview-card">
+            <div class="homework-preview-icon">📗</div>
+            <div><span class="eyebrow">CLASS 9</span><h3>कक्षा 9 — छुट्टियों का होमवर्क</h3><p>निर्धारित अभ्यास और प्रश्नों को PDF में देखें।</p></div>
+            <a class="btn btn-primary" href="https://drive.google.com/file/d/1r242--0k_5eNMp4SfuJn748AOGyvsFc1/view" target="_blank" rel="noopener">PDF खोलें ↗</a>
+          </article>
+        </div>
+        <div class="section-subtitle">Latest records</div>
+        <div id="homeHW"></div>
+      </div>
+      <div>
+        <div class="section-title">घोषणाएँ</div>
+        <div class="section-subtitle">Important updates</div>
+        <div id="annList"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-class9">
+  <section class="section">
+    <button class="back-btn" onclick="showPage('home')">← मुख्य पेज</button>
+    <div class="section-title">कक्षा 9 NCERT गणित</div>
+    <div class="section-subtitle">Easy chapter cards with simple navigation</div>
+    <div class="grid-3" id="class9Chapters"></div>
+  </section>
+</div>
+
+<div class="page" id="page-class10">
+  <section class="section">
+    <button class="back-btn" onclick="showPage('home')">← मुख्य पेज</button>
+    <div class="section-title">कक्षा 10 NCERT गणित</div>
+    <div class="section-subtitle">Easy chapter cards with simple navigation</div>
+    <div class="grid-3" id="class10Chapters"></div>
+  </section>
+</div>
+
+<div class="page" id="page-chapter"><div class="chapter-page" id="chapterContent"></div></div>
+
+<div class="page" id="page-quiz">
+  <section class="section">
+    <button class="back-btn" onclick="showPage('home')">← मुख्य पेज</button>
+    <div class="section-title">टाइमर क्विज़</div>
+    <div class="section-subtitle">Quick practice with easy answer check</div>
+    <div class="score-grid">
+      <div class="score-box"><div class="small">स्कोर</div><div class="score-val" id="quizScore">0/0</div></div>
+      <div class="score-box"><div class="small">सही</div><div class="score-val" id="correctCount">0</div></div>
+      <div class="score-box"><div class="small">गलत</div><div class="score-val" id="wrongCount">0</div></div>
+      <div class="score-box"><div class="small">टाइमर</div><div class="score-val" id="timerText">05:00</div></div>
+    </div>
+    <div class="timer-box" style="margin:18px 0">
+      <button class="btn btn-primary" onclick="startQuizTimer()">Timer Start</button>
+      <button class="btn btn-ghost" onclick="stopQuizTimer()">Pause</button>
+      <button class="btn btn-danger" onclick="resetQuiz()">Reset</button>
+    </div>
+    <div id="quizArea"></div>
+  </section>
+</div>
+
+<div class="page" id="page-progress">
+  <section class="section">
+    <button class="back-btn" onclick="showPage('home')">← मुख्य पेज</button>
+    <div class="section-title">प्रगति रिपोर्ट</div>
+    <div class="section-subtitle">Simple progress view</div>
+    <div class="grid-2">
+      <div class="panel">
+        <h4>कुल प्रगति</h4>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <p style="margin-top:10px" id="progressText">0% complete</p>
+        <div style="margin-top:14px"><span class="small">अध्याय पूरा करने पर उसकी सामग्री में “पूरा हुआ” चिह्नित करें।</span></div>
+      </div>
+      <div class="panel">
+        <h4>Session Summary</h4>
+        <div class="score-grid">
+          <div class="score-box"><div class="small">Complete Chapters</div><div class="score-val" id="doneChapters">0</div></div>
+          <div class="score-box"><div class="small">Quiz Attempts</div><div class="score-val" id="attemptedQuiz">0</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-leaderboard">
+  <section class="section">
+    <button class="back-btn" onclick="showPage('home')">← मुख्य पेज</button>
+    <div class="section-title">Leaderboard</div>
+    <div class="section-subtitle">Top performers</div>
+    <div id="leaderList"></div>
+  </section>
+</div>
+
+<div class="page" id="page-samplepaper">
+  <section class="section">
+    <button class="back-btn" onclick="showPage('home')">← मुख्य पेज</button>
+    <div class="section-title">Sample Paper Generator</div>
+    <div class="section-subtitle">Print / PDF friendly</div>
+    <div class="grid-2">
+      <div class="panel">
+        <h4>जनरेट करें</h4>
+        <div class="form-group"><label>कक्षा</label><select class="form-control" id="paperClass"><option>कक्षा 9</option><option>कक्षा 10</option></select></div>
+        <div class="form-group"><label>कठिनाई</label><select class="form-control" id="paperLevel"><option>आसान</option><option selected>मध्यम</option><option>कठिन</option></select></div>
+        <button class="btn btn-primary" onclick="generatePaper()">पेपर बनाएँ</button>
+        <button class="btn btn-saffron" onclick="downloadPaperPDF()" style="margin-left:8px">Print / PDF Save</button>
+        <div class="download-note">Print dialog में जाकर “Save as PDF” चुनें.</div>
+      </div>
+      <div id="paperOutput"></div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-homework">
+  <section class="section">
+    <button class="back-btn" onclick="showPage('home')">← मुख्य पेज</button>
+    <div class="section-title">होमवर्क बोर्ड</div>
+    <div class="section-subtitle">Google Drive links + file uploads supported</div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>तिथि</th><th>कक्षा</th><th>अध्याय</th><th>टास्क</th><th>लिंक</th><th>स्थिति</th></tr></thead>
+        <tbody id="hwBody"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-student">
+<section class="section">
+ <button class="back-btn" onclick="showPage('home')">← मुख्य पेज</button>
+ <div class="section-title">विद्यार्थी पोर्टल</div>
+ <div class="section-subtitle">रा0उ0मा0वि0 बधाण गांव (GHSS Badhan Gaon) — कक्षा 9 एवं 10</div>
+ <div class="grid-2" id="studentAuthArea">
+  <div class="panel"><h3>नया विद्यार्थी पंजीकरण</h3><p class="section-subtitle">पंजीकरण के बाद शिक्षक की स्वीकृति मिलने पर लॉगिन कर पाएँगे।</p>
+   <div class="form-group"><label>पूरा नाम</label><input class="form-control" id="regName" maxlength="70" placeholder="अपना पूरा नाम"></div>
+   <div class="form-group"><label>मोबाइल नंबर</label><input class="form-control" id="regMobile" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"></div>
+   <div class="form-group"><label>कक्षा</label><select class="form-control" id="regClass"><option value="कक्षा 9">कक्षा 9</option><option value="कक्षा 10">कक्षा 10</option></select></div>
+   <div class="form-group"><label>अपना 6 अंकों का PIN बनाएँ</label><input class="form-control" id="regPin" type="password" inputmode="numeric" maxlength="6" placeholder="6 अंकों का PIN"></div>
+   <button class="btn btn-saffron" onclick="studentRegister()">पंजीकरण भेजें</button>
+  </div>
+  <div class="panel"><h3>विद्यार्थी लॉगिन</h3>
+   <div class="form-group"><label>मोबाइल नंबर</label><input class="form-control" id="loginMobile" inputmode="numeric" maxlength="10" placeholder="मोबाइल नंबर"></div>
+   <div class="form-group"><label>6 अंकों का PIN</label><input class="form-control" id="loginPin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN"></div>
+   <button class="btn btn-primary" onclick="studentLogin()">लॉगिन करें</button>
+   <p class="help-box" style="margin-top:14px">ध्यान दें: SMS OTP नहीं है। मोबाइल नंबर और PIN से लॉगिन होगा। अपना PIN किसी से साझा न करें। पंजीकरण शिक्षक की स्वीकृति के बाद सक्रिय होगा।</p>
+  </div>
+ </div>
+ <div id="studentDashboard" style="display:none">
+  <div class="panel" style="margin-bottom:18px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h3 id="studentWelcome">नमस्ते</h3><p id="studentMeta"></p></div><button class="btn btn-danger" onclick="studentLogout()">लॉगआउट</button></div></div>
+  <h3>आपका होमवर्क</h3><div id="studentHomeworkList" class="grid-2" style="margin-top:14px"></div>
+  <h3 style="margin-top:26px">मेरे उत्तर / जमा किए गए कार्य</h3><div id="studentSubmissionList" class="grid-2" style="margin-top:14px"></div>
+ </div>
+</section></div>
+
+<div class="page" id="page-admin">
+  <section class="section">
+    <button class="back-btn" onclick="logoutAdmin()">← मुख्य पेज पर जाएं (लॉगआउट)</button>
+    <div class="section-title">एडमिन पैनल 🔐</div>
+    <div class="section-subtitle">सिर्फ रविन्द्र सर के लिए — होमवर्क और घोषणा यहाँ से दें</div>
+    <div class="grid-2">
+      <div class="panel">
+        <h4>नया होमवर्क</h4>
+        <div class="form-group"><label>तिथि</label><input class="form-control" type="date" id="hwDate"></div>
+        <div class="form-group"><label>कक्षा</label><select class="form-control" id="hwClass"><option>कक्षा 9</option><option>कक्षा 10</option></select></div>
+        <div class="form-group"><label>अध्याय</label><input class="form-control" id="hwChapter" placeholder="जैसे: त्रिभुज"></div>
+        <div class="form-group"><label>टास्क</label><textarea class="form-control" id="hwTask" placeholder="छोटा और आसान काम लिखें"></textarea></div>
+        <div class="form-group"><label>Google Drive लिंक</label><input class="form-control" id="hwLink" placeholder="https://drive.google.com/..."></div>
+        <div class="form-group">
+          <label>PDF / JPG / Image Upload</label>
+          <input class="form-control" type="file" id="hwFiles" accept=".pdf,.jpg,.jpeg,.png,image/*,application/pdf" multiple>
+          <div class="help-box" style="margin-top:8px">आप PDF, JPG, JPEG, PNG एक या एक से ज़्यादा files जोड़ सकते हैं।</div>
+        </div>
+        <button class="btn btn-saffron" onclick="addHomework()">जोड़ें</button>
+        <div id="uploadPreview" class="upload-list"></div>
+      </div>
+
+      <div class="panel">
+        <h4>घोषणा जोड़ें</h4>
+        <div class="form-group"><label>टेक्स्ट</label><input class="form-control" id="annText" placeholder="जैसे: कल टेस्ट है"></div>
+        <button class="btn btn-primary" onclick="addAnnouncement()">प्रकाशित करें</button>
+        <div style="margin-top:14px"><button class="btn btn-danger btn-sm" onclick="clearData()">डेटा रीसेट</button></div>
+        <div class="help-box" style="margin-top:14px">यह panel simple रखा गया है ताकि teacher आसानी से homework, link, और file upload जोड़ सके।</div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:20px">
+      <h3>विद्यार्थी प्रबंधन</h3><p class="section-subtitle">नए पंजीकरण की जाँच करें और स्वीकृति दें। मोबाइल नंबर केवल शिक्षक के लॉगिन वाले पैनल में दिखेगा।</p>
+      <button class="btn btn-primary" onclick="adminLoadStudents()">विद्यार्थी सूची अपडेट करें</button><div id="adminStudentList" style="margin-top:14px"></div>
+      <h3 style="margin-top:20px">विद्यार्थियों के जमा किए उत्तर</h3>
+      <button class="btn btn-primary" onclick="adminLoadSubmissions()">जमा उत्तर देखें</button><div id="adminSubmissionList" style="margin-top:14px"></div>
+    </div>
+    <div class="panel" style="margin-top:20px">
+      <h3>AI से दैनिक गणित होमवर्क का प्रारूप</h3><p class="section-subtitle">AI द्वारा बनाए गए प्रश्नों को प्रकाशित करने से पहले स्वयं जाँचें।</p>
+      <div class="form-group"><label>कक्षा</label><select class="form-control" id="aiClass"><option>कक्षा 9</option><option>कक्षा 10</option></select></div>
+      <div class="form-group"><label>अध्याय / विषय</label><input class="form-control" id="aiChapter" placeholder="जैसे: बहुपद / त्रिभुज"></div>
+      <div class="form-group"><label>प्रश्नों की संख्या</label><select class="form-control" id="aiCount"><option>5</option><option>8</option><option>10</option></select></div>
+      <button class="btn btn-saffron" onclick="generateAIHomework()">AI प्रश्न तैयार करें</button><div id="aiDraft" style="margin-top:14px"></div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-notes">
+  <section class="section">
+    <button class="back-btn" onclick="showPage('home')">← मुख्य पेज</button>
+    <div class="section-title">नोट्स</div>
+    <div class="section-subtitle">Printable chapter cards</div>
+    <div class="grid-3" id="notesGrid"></div>
+  </section>
+</div>
+
+<div class="page" id="page-formulas">
+  <section class="section">
+    <button class="back-btn" onclick="showPage('home')">← मुख्य पेज</button>
+    <div class="section-title">सूत्र संग्रह</div>
+    <div class="section-subtitle">Important formulas</div>
+    <div class="grid-3" id="formulaGrid"></div>
+  </section>
+</div>
+
+<div class="overlay" id="unlockModal">
+  <div class="modal">
+    <h3>Chapter Info</h3>
+    <p id="unlockText">यहां chapter details दिखेंगी.</p>
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn btn-ghost" onclick="closeUnlockModal()">बंद करें</button></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div><h3 style="font-family:'Merriweather',serif;color:#fff;margin-bottom:8px">Ravindra Shah Maths Hub</h3><p style="color:#777;font-size:13px;line-height:1.7">Simple, attractive, child-friendly math platform with premium polish and easy navigation.</p></div>
+      <div class="footer-col"><h4>मुख्य</h4><a href="#" onclick="showPage('class9')">कक्षा 9</a><a href="#" onclick="showPage('class10')">कक्षा 10</a><a href="#" onclick="showPage('quiz')">क्विज़</a><a href="#" onclick="showPage('progress')">प्रगति</a></div>
+      <div class="footer-col"><h4>टूल्स</h4><a href="#" onclick="showPage('leaderboard')">रैंक</a><a href="#" onclick="showPage('samplepaper')">सैंपल पेपर</a><a href="#" onclick="showPage('homework')">होमवर्क</a></div>
+    </div>
+    <div class="footer-bottom"><p>2026 Ravindra Shah Maths Hub</p><span class="footer-badge">Easy • Premium • Mobile Friendly</span></div>
+  </div>
+</footer>
+
+<script>
+const CLASS9=[
+['संख्या पद्धति','Irrational, rational, real numbers'],['बहुपद','Zeros, factor theorem'],['निर्देशांक ज्यामिति','Cartesian plane'],['रेखीय समीकरण','Graph solutions'],['यूक्लिड ज्यामिति','Axioms and postulates'],['रेखाएँ और कोण','Parallel lines'],['त्रिभुज','Congruence rules'],['चतुर्भुज','Parallelogram properties'],['वृत्त','Chord and arcs'],['हीरोन सूत्र','Area applications'],['क्षेत्रफल/आयतन','Solids'],['सांख्यिकी','Mean median mode'],['प्रायिकता','Basic probability'],['निर्माण','Constructions'],['सर्वसमिकाएँ','Identities']
+].map((x,i)=>({id:i+1,name:x[0],topics:x[1]}));
+
+const CLASS10=[
+['वास्तविक संख्याएँ','Euclid lemma'],['बहुपद','Division algorithm'],['रैखिक समीकरण युग्म','Elimination'],['द्विघात समीकरण','Factorisation'],['AP','nth term'],['त्रिभुज','Similarity'],['निर्देशांक ज्यामिति','Distance formula'],['त्रिकोणमिति परिचय','Ratios'],['त्रिकोणमिति अनुप्रयोग','Heights and distances'],['वृत्त','Tangent theorem'],['वृत्त क्षेत्रफल','Segments'],['पृष्ठीय क्षेत्रफल/आयतन','Frustum'],['सांख्यिकी','Ogive'],['प्रायिकता','Classical probability'],['निर्माण','Tangents']
+].map((x,i)=>({id:i+1,name:x[0],topics:x[1]}));
+
+const CH={
+'9-1':{summary:'संख्या पद्धति में rational और irrational numbers, decimal expansion, तथा number line representation सीखते हैं.',notes:`<h4>संख्या पद्धति</h4><p>Rational number p/q रूप में होता है जहाँ q ≠ 0.</p><p>Irrational numbers non-terminating और non-repeating decimal होते हैं.</p><div class="formula">0.999... = 1</div><ul><li>√2, √3 irrational हैं.</li><li>Every terminating decimal is rational.</li></ul>`,examples:[{q:'√3 rational है?',a:'नहीं, √3 irrational है.'},{q:'0.125 को fraction में लिखो.',a:'0.125 = 1/8'}],practice:['√5 irrational सिद्ध करो.','1/3 और 2/3 के बीच 2 rational numbers लिखो.'],pyq:['Rationalize 1/(2+√3).','Show √32 is irrational.']},
+'9-7':{summary:'त्रिभुज chapter proofs, congruence rules, और angle properties के लिए बहुत महत्वपूर्ण है.',notes:`<h4>त्रिभुज</h4><h5>Congruence Rules</h5><ul><li>SSS</li><li>SAS</li><li>ASA</li><li>AAS</li><li>RHS</li></ul><p>Isosceles triangle में equal sides के opposite angles equal होते हैं.</p><div class="formula">Triangle angle sum = 180°</div>`,examples:[{q:'AB = AC, prove ∠B = ∠C',a:'Isosceles triangle theorem से base angles equal.'},{q:'Angles 40° और 70° हों तो third angle?',a:'70°'}],practice:['SSS congruence rule state करो.','RHS statement लिखो.'],pyq:['Prove ASA congruence.','Find third angle of 35°, 65°.']},
+'10-4':{summary:'द्विघात समीकरण ax²+bx+c=0 को factorisation, completing square और quadratic formula से हल करना सीखते हैं.',notes:`<h4>द्विघात समीकरण</h4><div class="formula">ax² + bx + c = 0</div><p>Discriminant: D = b² - 4ac</p><ul><li>D > 0: दो real roots</li><li>D = 0: equal roots</li><li>D < 0: real roots नहीं</li></ul><div class="formula">x = (-b ± √(b² - 4ac)) / 2a</div>`,examples:[{q:'2x² - 5x + 3 = 0',a:'x = 3/2, 1'},{q:'x² - 4x + 4 = 0',a:'x = 2'}],practice:['x² - 5x + 6 = 0 solve करो.','3x² - 5x + 2 = 0 solve करो.'],pyq:['Find discriminant of 4x² - 5x + 1 = 0.','Solve x² - 4x - 5 = 0.']}
+};
+
+const QUIZ=[
+{q:'√2 किस प्रकार की संख्या है?',o:['Rational','Irrational','Whole','Natural'],a:1,e:'√2 irrational है.'},
+{q:'Triangle angles का sum?',o:['90°','120°','180°','360°'],a:2,e:'Triangle angles 180° होते हैं.'},
+{q:'ax²+bx+c=0 किस chapter से?',o:['AP','Quadratic Equations','Statistics','Circles'],a:1,e:'यह द्विघात समीकरण chapter है.'},
+{q:'0.999... = ?',o:['0.9','1','0.99','0'],a:1,e:'0.999... = 1 होता है.'}
+];
+
+const MOCKS={
+'9-7':[{q:'त्रिभुज के angle sum का नियम क्या है?',o:['90°','180°','360°','270°'],a:1,e:'किसी भी triangle के अंदरूनी कोणों का योग 180° होता है.'},{q:'Isosceles triangle में क्या equal होता है?',o:['Base angles','All sides','Only one angle','Height only'],a:0,e:'Equal sides के सामने वाले base angles बराबर होते हैं.'}],
+'10-4':[{q:'Quadratic equation का standard form क्या है?',o:['ax+b=0','ax²+bx+c=0','ax³+bx+c=0','a/b=c'],a:1,e:'Standard form ax²+bx+c=0 होता है.'},{q:'Discriminant D का formula?',o:['b²-4ac','a²+b²','2ab','b²+4ac'],a:0,e:'Quadratic discriminant D = b² - 4ac होता है.'}]
+};
+
+const FORMULAS=[
+{t:'संख्या पद्धति',f:'0.999... = 1 | Rational = p/q | Irrational = non-repeating decimal'},
+{t:'त्रिभुज',f:'Angle sum = 180° | Isosceles base angles equal | Exterior angle theorem'},
+{t:'द्विघात',f:'D = b²-4ac | x = (-b ± √D)/2a'},
+{t:'AP',f:'a_n = a + (n-1)d | S_n = n/2[2a + (n-1)d]'}
+];
+
+const LEAD=[{n:'Aarav',s:98},{n:'Diya',s:93},{n:'Kabir',s:89},{n:'Meera',s:85},{n:'Rohan',s:82},{n:'Aditi',s:79}];
+
+let storage={
+homework:JSON.parse(localStorage.getItem('rk_hw')||'[]'),
+doubts:JSON.parse(localStorage.getItem('rk_dq')||'[]'),
+ann:JSON.parse(localStorage.getItem('rk_ann')||'[]'),
+progress:JSON.parse(localStorage.getItem('rk_prog')||'{}'),
+score:JSON.parse(localStorage.getItem('rk_score')||'{"correct":0,"wrong":0,"attempted":0}'),
+theme:localStorage.getItem('rk_theme')||'light',
+unlocked:JSON.parse(localStorage.getItem('rk_unlock')||'[]'),
+badges:JSON.parse(localStorage.getItem('rk_badges')||'{"class9":[],"class10":[]}'),
+streak:JSON.parse(localStorage.getItem('rk_streak')||'{"count":0,"date":""}')
+};
+if(!storage.progress.done) storage.progress={done:[]};
+if(!storage.unlocked.length) storage.unlocked=[1,2,3,4,5];
+if(!storage.badges.class9) storage.badges={class9:[],class10:[]};
+
+let quizAnswered={},quizTime=300,quizTimer=null,previewFiles=[];
+
+function save(){
+localStorage.setItem('rk_hw',JSON.stringify(storage.homework));
+localStorage.setItem('rk_dq',JSON.stringify(storage.doubts));
+localStorage.setItem('rk_ann',JSON.stringify(storage.ann));
+localStorage.setItem('rk_prog',JSON.stringify(storage.progress));
+localStorage.setItem('rk_score',JSON.stringify(storage.score));
+localStorage.setItem('rk_theme',storage.theme);
+localStorage.setItem('rk_unlock',JSON.stringify(storage.unlocked));
+localStorage.setItem('rk_badges',JSON.stringify(storage.badges));
+localStorage.setItem('rk_streak',JSON.stringify(storage.streak));
+}
+
+let adminUnlocked = false;
+let adminCredential = sessionStorage.getItem('rk_admin_password') || '';
+const HOMEWORK_API = '/.netlify/functions/homework';
+
+function openAdminLock(){
+  document.getElementById('adminPassInput').value='';
+  document.getElementById('adminPassInput').classList.remove('error-shake');
+  document.getElementById('adminLockScreen').classList.add('show');
+  setTimeout(()=>document.getElementById('adminPassInput').focus(),200);
+}
+function closeAdminLock(){document.getElementById('adminLockScreen').classList.remove('show');}
+
+async function checkAdminPass(){
+  const inp = document.getElementById('adminPassInput');
+  const val = inp.value;
+  if(!val){ toast('पासवर्ड डालें'); return; }
+  inp.disabled = true;
+  try {
+    const response = await fetch(HOMEWORK_API, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'auth',password:val})
+    });
+    if(!response.ok) throw new Error('गलत पासवर्ड या सर्वर सेटअप की समस्या');
+    adminCredential = val;
+    sessionStorage.setItem('rk_admin_password', val);
+    adminUnlocked = true;
+    closeAdminLock();
+    _showPage('admin');
+    toast('✅ एडमिन पैनल खुल गया');
+  } catch(err) {
+    inp.classList.remove('error-shake'); void inp.offsetWidth; inp.classList.add('error-shake');
+    inp.value=''; toast(err.message || 'लॉगिन नहीं हो पाया');
+    setTimeout(()=>inp.classList.remove('error-shake'),400);
+  } finally { inp.disabled = false; }
+}
+
+function logoutAdmin(){
+  adminUnlocked = false; adminCredential = '';
+  sessionStorage.removeItem('rk_admin_password');
+  showPage('home');
+  toast('🔒 एडमिन से लॉगआउट हो गए');
+}
+
+function toast(m){
+  const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);
+  setTimeout(()=>{d.style.opacity='0';d.style.transform='translateY(8px)';setTimeout(()=>d.remove(),220)},2200);
+}
+
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+function showPage(p){
+  if(p==='admin' && !adminUnlocked){ openAdminLock(); return; }
+  _showPage(p);
+}
+
+function _showPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  const el=document.getElementById('page-'+p);if(el)el.classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const n=document.getElementById('nav-'+p);if(n)n.classList.add('active');
+  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
+  const bn=document.getElementById('bnav-'+p);if(bn)bn.classList.add('active');
+  document.getElementById('navLinks').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(p==='home')renderHomeHW();
+  if(p==='quiz')renderQuiz();
+  if(p==='progress')renderProgress();
+  if(p==='leaderboard')renderLeaderboard();
+  if(p==='samplepaper')generatePaper();
+  if(p==='homework')renderHomework();
+  if(p==='student')_portalPageHook('student');
+  if(p==='notes')renderNotes();
+  if(p==='formulas')renderFormulas();
+}
+
+function chapterBadge(cls,id){return storage.badges['class'+cls]?.includes(id)?'<span class="completion-badge">✅ Completed</span>':''}
+function chapterProgress(id,cls){
+  const done=storage.progress.done.includes((cls===9?9:10)*100+id)?100:0;
+  return `<div class="chapter-progress"><div style="width:${done}%"></div></div>`;
+}
+
+function renderChapters(){
+  document.getElementById('class9Chapters').innerHTML=CLASS9.map(c=>`<div class="chapter-card" onclick="openChapter(9,${c.id})"><div class="ch-num">${c.id}</div><div class="ch-info"><div class="ch-name">${c.name}${chapterBadge(9,c.id)}</div><div class="ch-topics">${c.topics}</div>${chapterProgress(c.id,9)}</div><div class="ch-arrow">›</div></div>`).join('');
+  document.getElementById('class10Chapters').innerHTML=CLASS10.map(c=>`<div class="chapter-card" onclick="openChapter(10,${c.id})"><div class="ch-num">${c.id}</div><div class="ch-info"><div class="ch-name">${c.name}${chapterBadge(10,c.id)}</div><div class="ch-topics">${c.topics}</div>${chapterProgress(c.id,10)}</div><div class="ch-arrow">›</div></div>`).join('');
+  updateStats();
+}
+
+function autoExplanation(q){
+  const text=q.toLowerCase();
+  if(text.includes('√2')) return '√2 एक irrational संख्या है क्योंकि यह p/q रूप में नहीं लिखी जा सकती.';
+  if(text.includes('triangle')||text.includes('त्रिभुज')) return 'Triangle के अंदरूनी कोणों का योग 180° होता है.';
+  if(text.includes('quadratic')||text.includes('द्विघात')) return 'Quadratic equation का standard form ax²+bx+c=0 होता है.';
+  if(text.includes('0.999')) return '0.999... और 1 equal हैं.';
+  return 'यह प्रश्न concept-based है. definition, theorem और example से answer बनता है.';
+}
+
+function openChapter(cls, id) {
+  const arr = cls === 9 ? CLASS9 : CLASS10;
+  const ch = arr.find(x => x.id === id);
+  const k = cls + '-' + id;
+  const c = CH[k] || {
+    summary: `कक्षा ${cls} के अध्याय "${ch.name}" (${ch.topics}) के विस्तृत नोट्स और अभ्यास प्रश्न जल्द ही जोड़े जाएंगे।`,
+    notes: `<h4>${ch.name}</h4><p>इस अध्याय के नोट्स अभी तैयार हो रहे हैं। तब तक आप नीचे दिए गए Mock Test और होमवर्क से अभ्यास कर सकते हैं।</p>`,
+    examples: [{ q: `${ch.name} का अभ्यास उदाहरण जल्द अपडेट होगा।`, a: 'अपडेट प्रतीक्षित' }],
+    practice: [`${ch.name} के मुख्य सूत्रों को अपनी कॉपी में लिखें और दोहराएँ।`],
+    pyq: [`पिछले वर्षों के प्रश्न जल्द जोड़े जाएंगे।`]
+  };
+
+  let h = `<button class="back-btn" onclick="showPage('class${cls}')">← कक्षा ${cls}</button>
+<div class="page-head"><div class="tag">कक्षा ${cls} अध्याय ${id}</div><h3>${ch.name}</h3><p>${ch.topics}</p></div>
+<div class="tabs">
+<button class="tab-btn active" onclick="switchTab(this,'sum')">सारांश</button>
+<button class="tab-btn" onclick="switchTab(this,'notes')">नोट्स</button>
+<button class="tab-btn" onclick="switchTab(this,'ex')">उदाहरण</button>
+<button class="tab-btn" onclick="switchTab(this,'prac')">अभ्यास</button>
+<button class="tab-btn" onclick="switchTab(this,'mock')">Mock Test</button>
+<button class="tab-btn" onclick="switchTab(this,'pyq')">PYQ</button>
+<button class="tab-btn" onclick="switchTab(this,'hw')">होमवर्क</button>
+</div>`;
+  h += `
+<div class="panel" id="sum"><h4>सारांश</h4><p>${c.summary}</p><div class="mini-note" style="margin-top:10px">Auto explanation: ${autoExplanation(ch.name)}</div></div>
+<div class="panel" id="notes" style="display:none">${c.notes}</div>
+<div class="panel" id="ex" style="display:none"><h4>Solved Examples</h4>${c.examples.map((e, i) => `<div class="ex"><strong>उदाहरण ${i + 1}</strong><p><b>प्रश्न:</b> ${e.q}</p><p style="margin-top:8px;color:var(--teal)"><b>उत्तर:</b> ${e.a}</p></div>`).join('')}</div>
+<div class="panel" id="prac" style="display:none"><h4>अभ्यास प्रश्न</h4>${c.practice.map((q, i) => `<div class="pq"><div class="pq-no">${i + 1}</div><div>${q}</div></div>`).join('')}</div>
+<div class="panel" id="mock" style="display:none"><h4>Chapter-specific Mock Test</h4>${renderMock(cls, id)}</div>
+<div class="panel" id="pyq" style="display:none"><h4>पिछले वर्ष के प्रश्न</h4>${c.pyq.map((q, i) => `<div class="pq"><div class="pq-no">${i + 1}</div><div>${q}</div></div>`).join('')}</div>
+<div class="panel" id="hw" style="display:none"><h4>होमवर्क</h4>${chapterHW(cls, ch.name)}</div>`;
+  document.getElementById('chapterContent').innerHTML = h;
+  showPage('chapter');
+}
+
+function renderMock(cls, id) {
+  const key = cls + '-' + id;
+  const ms = MOCKS[key] || QUIZ.slice(0, 3);
+  return `<div class="help-box" style="margin-bottom:12px">उत्तर देने के बाद explanation दिखेगा।</div>` +
+    ms.map((q, i) => `<div class="quiz-card" style="padding:16px;margin-bottom:12px"><div style="font-weight:900;margin-bottom:10px">${i + 1}. ${q.q}</div>${
+      q.o.map((op, j) => `<button class="mcq-choice" id="m${key}-${i}-${j}" onclick="answerMock('${key}',${i},${j})">${String.fromCharCode(65 + j)}. ${op}</button>`).join('')
+    }<div id="mx-${key}-${i}" style="display:none;margin-top:10px;color:var(--teal);font-weight:800"></div></div>`).join('');
+}
+
+function answerMock(key,i,j){
+  const q=(MOCKS[key]||QUIZ)[i];
+  if(document.getElementById(`mx-${key}-${i}`)?.dataset.done) return;
+  document.getElementById(`mx-${key}-${i}`).dataset.done='1';
+  document.querySelectorAll(`[id^="m${key}-${i}-"]`).forEach((el,idx)=>{el.classList.remove('correct','wrong');if(idx===q.a)el.classList.add('correct');if(idx===j&&idx!==q.a)el.classList.add('wrong')});
+  const exp=document.getElementById(`mx-${key}-${i}`);exp.style.display='block';exp.textContent=q.e||autoExplanation(q.q);toast(j===q.a?'सही उत्तर ✅':'गलत उत्तर ❌');
+}
+
+function switchTab(btn,id){
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#chapterContent .panel').forEach(p=>p.style.display='none');
+  document.getElementById(id).style.display='block';
+}
+
+function chapterHW(cls,name){
+  const rel=storage.homework.filter(h=>h.class.includes(String(cls))&&h.chapter.toLowerCase().includes(name.split(' ')[0].toLowerCase()));
+  return rel.length?rel.map(h=>`<div class="announcement" style="margin-bottom:10px"><div>📝</div><div><strong>${h.chapter}</strong>${h.task}${h.link?`<div class="linkbox"><a class="href-link" href="${h.link}" target="_blank">Google Drive Link</a></div>`:''}${h.files?.length?`<div class="linkbox" style="margin-top:8px">${h.files.map(f=>`<div><a class="href-link" href="${f.data}" download="${f.name}">${f.name}</a></div>`).join('')}</div>`:''}<div style="font-size:11px;opacity:.9;margin-top:3px">${h.date}</div></div></div>`).join(''):'<div class="empty"><div class="ico">📝</div><p>इस chapter का कोई homework नहीं है</p></div>';
+}
+
+function renderHomework(){
+  const b=document.getElementById('hwBody');if(!b)return;
+  b.innerHTML=storage.homework.length?storage.homework.slice().sort((a,b)=>b.id-a.id).map(h=>`<tr><td>${h.date}</td><td><span class="badge-mini ${h.class.includes('9')?'b9':'b10'}">${h.class}</span></td><td>${h.chapter}</td><td>${h.task}</td><td>${h.link ? `<a href="${h.link}" target="_blank" class="btn btn-primary btn-sm">📘 PDF खोलें</a>` : '-'}</td><td><span class="badge-mini ${h.new?'bnew':'b9'}">${h.new?'नया':'देखा गया'}</span></td></tr>`).join(''):'<tr><td colspan="6"><div class="empty"><div class="ico">📝</div><p>अभी कोई homework नहीं है</p></div></td></tr>';
+  updateStats();
+}
+
+function renderHomeHW() {
+  const e = document.getElementById('homeHW');
+  if (!e) return;
+  const d = storage.homework.slice().sort((a, b) => b.id - a.id).slice(0, 4);
+  e.innerHTML = d.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>तिथि</th><th>कक्षा</th><th>अध्याय</th><th>टास्क</th><th>लिंक</th></tr></thead><tbody>${
+    d.map(h => {
+      const previewUrl = h.link ? h.link.replace(/\/view.*$/, '/preview') : '';
+      return `<tr><td>${h.date}</td><td>${h.class}</td><td>${h.chapter}</td><td>${h.task}</td><td>${
+        h.link ? `<a href="${h.link}" target="_blank" rel="noopener" class="href-link">📄 Drive</a><br><br><iframe src="${previewUrl}" width="220" height="260" style="border:none;border-radius:12px;"></iframe>` : '-'
+      }</td></tr>`;
+    }).join('')
+  }</tbody></table></div>` : '<div class="empty"><div class="ico">📝</div><p>अभी कोई homework नहीं है</p></div>';
+  updateStats();
+}
+
+function renderAnnouncements(){
+  const e=document.getElementById('annList');if(!e)return;
+  e.innerHTML=storage.ann.length?storage.ann.map(x=>`<div class="announcement"><div>📢</div><div><strong>घोषणा</strong>${x.text}<div style="font-size:11px;opacity:.9;margin-top:3px">${x.date}</div></div></div>`).join(''):'<div class="announcement"><div>📢</div><div><strong>स्वागत!</strong>यह platform class 9 & 10 के लिए तैयार किया गया है.</div></div>';
+}
+
+async function addHomework(){
+  const date=document.getElementById('hwDate').value,cls=document.getElementById('hwClass').value,chapter=document.getElementById('hwChapter').value.trim(),task=document.getElementById('hwTask').value.trim(),link=document.getElementById('hwLink').value.trim();
+  const files=[...document.getElementById('hwFiles').files||[]];
+  if(!date||!chapter||!task){toast('सभी fields भरें');return}
+  if(!adminCredential){toast('कृपया Admin में दोबारा लॉगिन करें');openAdminLock();return}
+  const totalBytes=files.reduce((n,f)=>n+f.size,0);
+  if(totalBytes>3*1024*1024){toast('अपलोड फाइलों का कुल आकार 3 MB से कम रखें। बड़ी PDF के लिए Google Drive लिंक दें।');return}
+  try {
+    const uploaded=await Promise.all(files.map(file=>new Promise((resolve,reject)=>{
+      const r=new FileReader(); r.onload=()=>resolve({name:file.name,type:file.type,data:r.result}); r.onerror=()=>reject(new Error('फाइल पढ़ने में समस्या'));
+      r.readAsDataURL(file);
+    })));
+    const item={id:Date.now(),date,class:cls,chapter,task,link,files:uploaded,new:true};
+    const response=await fetch(HOMEWORK_API,{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':adminCredential},body:JSON.stringify({action:'add',homework:item})});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(result.error||'होमवर्क ऑनलाइन सेव नहीं हुआ');
+    storage.homework=result.homework||[item,...storage.homework];
+    document.getElementById('hwChapter').value='';document.getElementById('hwTask').value='';document.getElementById('hwLink').value='';document.getElementById('hwFiles').value='';previewFiles=[];
+    renderUploadPreview();save();renderHomework();renderHomeHW();toast('✅ होमवर्क ऑनलाइन प्रकाशित हो गया');
+  } catch(err){toast(err.message||'होमवर्क सेव नहीं हुआ');}
+}
+
+async function loadOnlineHomework(){
+  try {
+    const response=await fetch(HOMEWORK_API,{cache:'no-store'});
+    if(!response.ok) throw new Error('Online homework unavailable');
+    const data=await response.json();
+    storage.homework=Array.isArray(data.homework)?data.homework:[];
+    save(); renderHomework(); renderHomeHW(); renderAll();
+  } catch(err) {
+    console.warn('Online homework could not be loaded:',err);
+  }
+}
+
+function addAnnouncement(){
+  const t=document.getElementById('annText').value.trim();
+  if(!t){toast('घोषणा लिखें');return}
+  storage.ann.unshift({id:Date.now(),date:new Date().toLocaleString('hi-IN'),text:t});
+  document.getElementById('annText').value='';save();renderAnnouncements();toast('घोषणा प्रकाशित हुई');
+}
+
+function updateStats(){
+  document.getElementById('statHW').textContent=storage.homework.length;
+  document.getElementById('statScore').textContent=storage.score.correct;
+  document.getElementById('statProgress').textContent=Math.round((storage.progress.done.length/(CLASS9.length+CLASS10.length))*100)+'%';
+  document.getElementById('statStreak').textContent=storage.streak.count||0;
+  document.getElementById('quizScore').textContent=storage.score.correct+'/'+storage.score.attempted;
+  document.getElementById('correctCount').textContent=storage.score.correct;
+  document.getElementById('wrongCount').textContent=storage.score.wrong;
+  document.getElementById('streakNum').textContent=storage.streak.count||0;
+}
+
+function clearData(){
+  if(confirm('सारा data reset करना है?')){
+    storage.homework=[];storage.doubts=[];storage.ann=[];storage.progress={done:[]};storage.score={correct:0,wrong:0,attempted:0};storage.unlocked=[1,2,3,4,5];storage.badges={class9:[],class10:[]};storage.streak={count:0,date:''};quizAnswered={};stopQuizTimer();quizTime=300;document.getElementById('timerText').textContent='05:00';save();renderAll();toast('Data reset हुआ');
+  }
+}
+
+function doSearch(v){
+  const r=document.getElementById('searchResults'),q=v.trim().toLowerCase();
+  if(!q){r.style.display='none';r.innerHTML='';return}
+  const all=[...CLASS9.map(x=>({c:9,...x})),...CLASS10.map(x=>({c:10,...x}))];
+  const m=all.filter(x=>x.name.toLowerCase().includes(q)||x.topics.toLowerCase().includes(q)).slice(0,8);
+  r.innerHTML=m.map(x=>`<div class="result-item" onclick="openChapter(${x.c},${x.id});document.getElementById('searchInput').value='';document.getElementById('searchResults').style.display='none'">${x.name}<span style="color:var(--muted)">कक्षा ${x.c}</span></div>`).join('')||'<div class="result-item">कोई परिणाम नहीं मिला</div>';
+  r.style.display='block';
+}
+
+function renderNotes(){
+  document.getElementById('notesGrid').innerHTML=[...CLASS9.slice(0,5).map(x=>({c:9,...x})),...CLASS10.slice(0,5).map(x=>({c:10,...x}))].map(x=>`<div class="note-card" onclick="openChapter(${x.c},${x.id})" style="padding:18px"><div style="font-size:28px;margin-bottom:8px">${x.c===9?'📘':'📙'}</div><div style="font-weight:900">${x.name}</div><div class="small" style="margin-top:4px">${x.topics}</div><div style="margin-top:10px;color:var(--teal);font-weight:900">अध्याय खोलें</div></div>`).join('');
+}
+
+function renderFormulas(){
+  document.getElementById('formulaGrid').innerHTML=FORMULAS.map(x=>`<div class="paper-card" style="padding:18px"><div style="font-weight:900;margin-bottom:8px">${x.t}</div><div style="font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;color:var(--ink)">${x.f}</div></div>`).join('');
+}
+
+function renderQuiz(){
+  document.getElementById('quizArea').innerHTML=`<div class="help-box" style="margin-bottom:16px">Timer चालू करके practice करें. हर जवाब के बाद explanation दिखेगा.</div>`+QUIZ.map((q,i)=>`<div class="quiz-card" style="padding:18px;margin-bottom:16px"><div style="font-weight:900;margin-bottom:12px">${i+1}. ${q.q}</div><div>${q.o.map((op,j)=>`<button class="mcq-choice" id="q${i}-${j}" onclick="answerQuiz(${i},${j})">${String.fromCharCode(65+j)}. ${op}</button>`).join('')}</div><div id="quizExp${i}" style="display:none;margin-top:10px;color:var(--teal);font-weight:800"></div></div>`).join('');
+}
+
+function answerQuiz(i,j){
+  if(quizAnswered[i]) return;
+  quizAnswered[i]=true;const q=QUIZ[i];storage.score.attempted++;
+  if(j===q.a){storage.score.correct++;toast('सही उत्तर ✅')}else{storage.score.wrong++;toast('गलत उत्तर ❌')}
+  document.querySelectorAll(`#q${i}-0,#q${i}-1,#q${i}-2,#q${i}-3`).forEach((el,idx)=>{el.classList.remove('correct','wrong');if(idx===q.a)el.classList.add('correct');if(idx===j&&idx!==q.a)el.classList.add('wrong')});
+  const ex=document.getElementById('quizExp'+i);ex.style.display='block';ex.textContent=q.e;save();updateStats();renderProgress();renderLeaderboard();
+}
+
+function resetQuiz(){quizAnswered={};storage.score={correct:0,wrong:0,attempted:0};quizTime=300;stopQuizTimer();document.getElementById('timerText').textContent='05:00';save();renderQuiz();updateStats();renderProgress();renderLeaderboard();toast('Quiz reset हुआ')}
+function startQuizTimer(){stopQuizTimer();quizTimer=setInterval(()=>{quizTime--;if(quizTime<0){stopQuizTimer();toast('Time up!');return}const m=String(Math.floor(quizTime/60)).padStart(2,'0'),s=String(quizTime%60).padStart(2,'0');document.getElementById('timerText').textContent=`${m}:${s}`;if(quizTime<=30) document.getElementById('timerText').style.color='var(--red)'},1000)}
+function stopQuizTimer(){if(quizTimer){clearInterval(quizTimer);quizTimer=null}document.getElementById('timerText').style.color='var(--brand)'}
+
+function renderProgress(){
+  const done=storage.progress.done.length,total=CLASS9.length+CLASS10.length,pr=Math.round((done/total)*100);
+  document.getElementById('progressFill').style.width=pr+'%';
+  document.getElementById('progressText').textContent=pr+'% complete';
+  document.getElementById('doneChapters').textContent=done;
+  document.getElementById('attemptedQuiz').textContent=storage.score.attempted;
+  updateStats();renderChapters();
+}
+
+function renderLeaderboard(){
+  const e=document.getElementById('leaderList');if(!e)return;
+  e.innerHTML=LEAD.map((x,i)=>`<div class="leader-item"><div style="display:flex;align-items:center;gap:12px"><div class="rank ${i<3?'r'+(i+1):''}">${i+1}</div><div><div style="font-weight:900">${x.n}</div><div class="small">Score ${x.s}</div></div></div><div style="font-family:'JetBrains Mono',monospace;font-weight:900;color:var(--teal)">${x.s}</div></div>`).join('');
+}
+
+function generatePaper(){
+  const c=document.getElementById('paperClass').value,l=document.getElementById('paperLevel').value;
+  const qs=c==='कक्षा 9'?
+  [{s:'1',q:'संख्या पद्धति: irrational number पर एक प्रश्न.'},{s:'2',q:'त्रिभुज: congruence rule पर एक proof question.'},{s:'3',q:'Statistics: mean/median पर एक प्रश्न.'},{s:'4',q:'Probability: sample space पर एक प्रश्न.'}]
+  :[{s:'1',q:'वास्तविक संख्याएँ: rationalize denominator.'},{s:'2',q:'द्विघात: factorisation question.'},{s:'3',q:'त्रिकोणमिति: values पर प्रश्न.'},{s:'4',q:'प्रायिकता: event probability.'}];
+  document.getElementById('paperOutput').innerHTML=`<div class="paper"><h4>${c} Mathematics Sample Paper</h4><div class="meta">कठिनाई: ${l} • समय: 2 घंटे • कुल अंक: 40</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><span class="badge-mini b9">PDF Style</span><span class="badge-mini b10">Printable</span><span class="badge-mini bnew">Generated</span></div>${qs.map((x,i)=>`<div class="qbox"><b>प्रश्न ${i+1}.</b> ${x.q}<div class="small" style="margin-top:6px">अंक: ${x.s}</div></div>`).join('')}<div class="download-note">Print dialog से PDF save करें. This layout is optimized for printing.</div></div>`;
+}
+function downloadPaperPDF(){if(!document.getElementById('paperOutput').innerHTML) generatePaper(); window.print()}
+
+function exportData(){
+  const data={homework:storage.homework,doubts:storage.doubts,ann:storage.ann,progress:storage.progress,score:storage.score,unlocked:storage.unlocked,theme:storage.theme,badges:storage.badges,streak:storage.streak};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ravindra-shah-maths-hub-data.json';a.click();URL.revokeObjectURL(a.href);toast('Data exported');
+}
+function importData(e){
+  const f=e.target.files[0];if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>{try{
+    const d=JSON.parse(ev.target.result);
+    storage.homework=d.homework||[];storage.doubts=d.doubts||[];storage.ann=d.ann||[];storage.progress=d.progress||{done:[]};storage.score=d.score||{correct:0,wrong:0,attempted:0};storage.unlocked=d.unlocked||[1,2,3,4,5];storage.theme=d.theme||'light';storage.badges=d.badges||{class9:[],class10:[]};storage.streak=d.streak||{count:0,date:''};
+    applyTheme();save();renderAll();toast('Data imported');
+  }catch(err){toast('Invalid JSON')}};
+  r.readAsText(f);
+}
+
+function toggleTheme(){storage.theme=storage.theme==='dark'?'light':'dark';applyTheme();save()}
+function applyTheme(){document.body.setAttribute('data-theme',storage.theme);document.getElementById('themeBtn').textContent=storage.theme==='dark'?'☀️':'🌙'}
+function renderUploadPreview(){
+  const box=document.getElementById('uploadPreview');if(!box) return;
+  const f=[...document.getElementById('hwFiles').files||[]];
+  box.innerHTML=f.length?f.map(x=>`<div class="upload-pill"><span>📎 ${x.name}</span><span class="small">${Math.round(x.size/1024)} KB</span></div>`).join(''):'';
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const fileInput=document.getElementById('hwFiles');
+  if(fileInput) fileInput.addEventListener('change',renderUploadPreview);
+});
+function renderAll(){
+  renderChapters();renderHomeHW();renderAnnouncements();renderHomework();renderNotes();renderFormulas();renderQuiz();renderProgress();renderLeaderboard();updateStats();
+  const hd=document.getElementById('hwDate'); if(hd) hd.value=new Date().toISOString().split('T')[0];
+}
+
+let studentToken=sessionStorage.getItem('rsmh_student_token')||'';
+let currentStudent=null; let aiDraftText='';
+async function portalApi(action,data={},method='POST'){
+  const headers={'Content-Type':'application/json'}; if(studentToken) headers.Authorization='Bearer '+studentToken;
+  if(adminCredential) headers['x-admin-password']=adminCredential;
+  const res=await fetch('/.netlify/functions/portal',{method,headers,body:method==='POST'?JSON.stringify({action,...data}):undefined,cache:'no-store'});
+  const result=await res.json().catch(()=>({error:'सर्वर से सही उत्तर नहीं मिला'})); if(!res.ok) throw new Error(result.error||'अनुरोध पूरा नहीं हुआ'); return result;
+}
+async function studentRegister(){
+  const name=document.getElementById('regName').value.trim(),mobile=document.getElementById('regMobile').value.trim(),pin=document.getElementById('regPin').value,cls=document.getElementById('regClass').value;
+  if(name.length<3||!/^[6-9]\d{9}$/.test(mobile)||!/^[0-9]{6}$/.test(pin)){toast('नाम, सही 10 अंकों का मोबाइल और 6 अंकों का PIN भरें');return}
+  try{const r=await portalApi('student-register',{name,mobile,pin,class:cls});toast(r.message||'पंजीकरण भेज दिया गया');document.getElementById('regPin').value='';}catch(e){toast(e.message)}
+}
+async function studentLogin(){
+  const mobile=document.getElementById('loginMobile').value.trim(),pin=document.getElementById('loginPin').value;
+  try{const r=await portalApi('student-login',{mobile,pin});studentToken=r.token;sessionStorage.setItem('rsmh_student_token',studentToken);currentStudent=r.student;document.getElementById('loginPin').value='';renderStudentDashboard(r);toast('लॉगिन सफल');}catch(e){toast(e.message)}
+}
+function renderStudentDashboard(r){
+  document.getElementById('studentAuthArea').style.display='none';document.getElementById('studentDashboard').style.display='block';
+  currentStudent=r.student||currentStudent;document.getElementById('studentWelcome').textContent='नमस्ते, '+currentStudent.name;document.getElementById('studentMeta').textContent=currentStudent.class+' • '+currentStudent.school;
+  const list=document.getElementById('studentHomeworkList');
+  list.innerHTML=(r.homework||[]).map(h=>`<article class="panel"><h4>${escapeHTML(h.chapter||'गणित')}</h4><p>${escapeHTML(h.task||'')}</p><small>${escapeHTML(h.date||'')}</small><div class="form-group" style="margin-top:10px"><label>अपना उत्तर / हल लिखें</label><textarea class="form-control" id="ans_${h.id}" placeholder="यहाँ उत्तर लिखें"></textarea></div><button class="btn btn-primary" onclick="submitStudentWork('${String(h.id).replace(/[^0-9]/g,'')}',document.getElementById('ans_${h.id}').value)">उत्तर जमा करें</button></article>`).join('')||'<div class="panel">अभी आपकी कक्षा के लिए होमवर्क उपलब्ध नहीं है।</div>';
+  document.getElementById('studentSubmissionList').innerHTML=(r.submissions||[]).map(s=>`<div class="panel"><b>${escapeHTML(s.chapter||'होमवर्क')}</b><p>${escapeHTML(s.answer||'')}</p><small>जमा: ${escapeHTML(s.createdAt||'')}</small></div>`).join('')||'<div class="panel">अभी कोई उत्तर जमा नहीं किया है।</div>';
+}
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function studentReload(){try{const r=await portalApi('student-data',{},'GET');renderStudentDashboard(r)}catch(e){studentLogout();toast(e.message)}}
+async function submitStudentWork(homeworkId,answer){if(!answer.trim()){toast('पहले अपना उत्तर लिखें');return}try{await portalApi('student-submit',{homeworkId,answer});toast('उत्तर जमा हो गया');studentReload()}catch(e){toast(e.message)}}
+function studentLogout(){studentToken='';currentStudent=null;sessionStorage.removeItem('rsmh_student_token');document.getElementById('studentAuthArea').style.display='grid';document.getElementById('studentDashboard').style.display='none'}
+async function adminLoadStudents(){try{const r=await portalApi('admin-students');const el=document.getElementById('adminStudentList');el.innerHTML=(r.students||[]).map(s=>`<div class="panel" style="margin:8px 0"><b>${escapeHTML(s.name)}</b> — ${escapeHTML(s.class)}<br><small>${escapeHTML(s.mobile)} • ${escapeHTML(s.status)}</small>${s.status==='pending'?`<br><button class="btn btn-primary" style="margin-top:8px" onclick="approveStudent('${s.id}')">स्वीकृत करें</button>`:''}</div>`).join('')||'अभी कोई पंजीकरण नहीं आया।'}catch(e){toast(e.message)}}
+async function approveStudent(id){try{await portalApi('admin-approve',{studentId:id});toast('विद्यार्थी स्वीकृत');adminLoadStudents()}catch(e){toast(e.message)}}
+async function adminLoadSubmissions(){try{const r=await portalApi('admin-submissions');document.getElementById('adminSubmissionList').innerHTML=(r.submissions||[]).map(s=>`<div class="panel" style="margin:8px 0"><b>${escapeHTML(s.studentName)} — ${escapeHTML(s.class)}</b><p>${escapeHTML(s.chapter)}</p><p>${escapeHTML(s.answer)}</p><small>${escapeHTML(s.createdAt)}</small></div>`).join('')||'अभी कोई उत्तर जमा नहीं हुआ।'}catch(e){toast(e.message)}}
+async function generateAIHomework(){const cls=document.getElementById('aiClass').value,chapter=document.getElementById('aiChapter').value.trim(),count=Number(document.getElementById('aiCount').value);if(!chapter){toast('अध्याय का नाम लिखें');return}const el=document.getElementById('aiDraft');el.textContent='AI प्रश्न तैयार कर रहा है...';try{const r=await portalApi('ai-generate',{class:cls,chapter,count});aiDraftText=r.text;el.innerHTML=`<pre style="white-space:pre-wrap;background:var(--bg);padding:14px;border-radius:12px">${escapeHTML(r.text)}</pre><p class="help-box">इसे जाँचकर नीचे दिए होमवर्क फॉर्म में स्वयं डालें। AI आउटपुट स्वतः प्रकाशित नहीं होता।</p><button class="btn btn-primary" onclick="copyAIDraft()">प्रारूप कॉपी करें</button>`}catch(e){el.textContent=e.message;}}
+function copyAIDraft(){navigator.clipboard?.writeText(aiDraftText).then(()=>toast('प्रारूप कॉपी हुआ')).catch(()=>toast('कॉपी नहीं हुआ; टेक्स्ट चुनकर कॉपी करें'))}
+function _portalPageHook(p){if(p==='student'&&studentToken)studentReload();}
+
+window.onload=function(){applyTheme();renderAll();loadOnlineHomework();if(studentToken){_portalPageHook('student')}if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(console.warn)}
+</script>
+</body>
+</html>
